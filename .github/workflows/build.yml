@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - name: Ekstrak source jika berupa zip
         run: if [ -f SurvivalTemp-source.zip ]; then unzip -o SurvivalTemp-source.zip; fi
       - name: Compile
