@@ -12,10 +12,10 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Ekstrak source jika berupa zip
-        run: if [ -f SurvivalTemp-source.zip ]; then unzip -o SurvivalTemp-source.zip; fi
+        run: if [ -f SylestialRass-source.zip ]; then unzip -o SylestialRass-source.zip; fi
       - name: Compile
-        run: mvn -B -f SurvivalTemp/pom.xml package
+        run: mvn -B -f SylestialRass/pom.xml package
       - uses: actions/upload-artifact@v4
         with:
-          name: SurvivalTemp-jar
-          path: SurvivalTemp/target/SurvivalTemp-1.0.0.jar
+          name: SylestialRass-jar
+          path: SylestialRass/target/SylestialRass-1.0.0.jar
