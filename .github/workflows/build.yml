@@ -11,11 +11,21 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Ekstrak source jika berupa zip
-        run: if [ -f SylestialRass-source.zip ]; then unzip -o SylestialRass-source.zip; fi
+      - name: Ekstrak semua source zip
+        run: |
+          shopt -s nullglob
+          echo "File di repo:"; ls -la
+          for z in *source*.zip; do echo "Ekstrak $z"; unzip -o "$z"; done
       - name: Compile
-        run: mvn -B -f SylestialRass/pom.xml package
+        run: |
+          shopt -s nullglob
+          poms=(*/pom.xml)
+          if [ ${#poms[@]} -eq 0 ]; then echo "::error::File source zip belum di-upload ke repo"; exit 1; fi
+          gagal=0
+          for p in "${poms[@]}"; do echo "== $p =="; mvn -B -f "$p" package || gagal=1; done
+          exit $gagal
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: SylestialRass-jar
-          path: SylestialRass/target/SylestialRass-1.0.0.jar
+          name: plugin-jar
+          path: '*/target/*.jar'
